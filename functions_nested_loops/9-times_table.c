@@ -17,21 +17,20 @@ void times_table(void)
 		{
 			result = row * col;
 
-			if (result < 10)
-			{
-				_putchar(' ');
-				_putchar(' ');
+			if (col == 0)
 				_putchar(result + '0');
-			}
 			else
 			{
+				_putchar(',');
+				if (result < 10)
+					_putchar(' ');
+				else
+					_putchar(' ');
 				_putchar(' ');
-				_putchar((result / 10) + '0');
+				if (result >= 10)
+					_putchar((result / 10) + '0');
 				_putchar((result % 10) + '0');
 			}
-
-			if (col < 9)
-				_putchar(',');
 		}
 		_putchar('\n');
 	}
